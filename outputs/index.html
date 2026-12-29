@@ -90,27 +90,51 @@
     input::placeholder { color: #aaa48f; }
     input:focus { border-color: #be8a31; box-shadow: 0 0 0 4px rgba(190,138,49,.12); background: white; }
     input[aria-invalid="true"] { border-color: #bd4e3b; }
-    .toast {
+    .success-overlay {
       position: fixed;
-      z-index: 5;
-      right: 50%;
-      bottom: max(22px, env(safe-area-inset-bottom));
-      width: min(calc(100% - 32px), 430px);
-      padding: 16px 18px;
-      border: 1px solid rgba(255,255,255,.28);
-      border-radius: 16px;
-      color: #fffdf5;
-      background: #40563d;
-      box-shadow: 0 14px 36px rgba(38,51,33,.27);
-      text-align: center;
-      font: 600 15px/1.7 "IBM Plex Sans Arabic", sans-serif;
+      z-index: 10;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background: rgba(41, 51, 34, .66);
+      backdrop-filter: blur(8px);
       opacity: 0;
-      transform: translate(50%, 16px);
-      transition: opacity .22s ease, transform .22s ease;
+      visibility: hidden;
+      transition: opacity .24s ease, visibility .24s ease;
     }
-    .toast.show { opacity: 1; transform: translate(50%, 0); }
+    .success-overlay[hidden] { display: none; }
+    .success-overlay.show { opacity: 1; visibility: visible; }
+    .success-card {
+      width: min(100%, 420px);
+      padding: 38px 25px 35px;
+      border: 1px solid rgba(255,255,255,.8);
+      border-radius: 24px;
+      color: var(--ink);
+      background: #fffef8;
+      box-shadow: 0 22px 70px rgba(21,30,18,.28);
+      text-align: center;
+      transform: translateY(12px) scale(.98);
+      transition: transform .24s ease;
+    }
+    .success-overlay.show .success-card { transform: translateY(0) scale(1); }
+    .success-check {
+      width: 62px; height: 62px;
+      display: grid; place-items: center;
+      margin: 0 auto 18px;
+      border-radius: 50%;
+      color: white;
+      background: var(--olive);
+      font: 600 32px "Readex Pro", sans-serif;
+    }
+    .success-card p {
+      margin: 0;
+      color: var(--olive);
+      font: 700 clamp(20px, 5.5vw, 25px)/1.8 "Readex Pro", sans-serif;
+    }
     .submit {
       width: 100%; min-height: 54px;
+      margin-top: 20px;
       display: flex; align-items: center; justify-content: center; gap: 9px;
       border: 0; border-radius: 14px;
       color: #fffdf5; background: var(--honey-dark);
@@ -166,15 +190,19 @@
       </div>
     </section>
   </main>
-  <div class="toast" id="success-toast" role="status" aria-live="polite" aria-atomic="true" hidden>تم تسجيل الحضور بنجاح، حياكم في المهرجان</div>
+  <div class="success-overlay" id="success-overlay" role="status" aria-live="polite" aria-atomic="true" tabindex="-1" hidden>
+    <div class="success-card">
+      <span class="success-check" aria-hidden="true">✓</span>
+      <p>تم التسجيل بنجاح<br>حياكم في المهرجان</p>
+    </div>
+  </div>
   <script>
     const form = document.getElementById('registration-form');
     const nameInput = document.getElementById('full-name');
     const phoneInput = document.getElementById('phone');
     const submitButton = document.getElementById('submit-button');
     const message = document.getElementById('form-message');
-    const successToast = document.getElementById('success-toast');
-    let toastTimer;
+    const successOverlay = document.getElementById('success-overlay');
 
     function normalizePhone(value) {
       const latinDigits = value.replace(/[٠-٩]/g, digit => String('٠١٢٣٤٥٦٧٨٩'.indexOf(digit)))
@@ -189,15 +217,24 @@
       message.className = `message show ${kind}`;
     }
 
-    function showSuccessToast() {
-      window.clearTimeout(toastTimer);
-      successToast.hidden = false;
-      requestAnimationFrame(() => successToast.classList.add('show'));
-      toastTimer = window.setTimeout(() => {
-        successToast.classList.remove('show');
-        window.setTimeout(() => { successToast.hidden = true; }, 240);
-      }, 4200);
+    function showSuccessOverlay() {
+      successOverlay.hidden = false;
+      requestAnimationFrame(() => {
+        successOverlay.classList.add('show');
+        successOverlay.focus();
+      });
     }
+
+    function closeSuccessOverlay() {
+      if (successOverlay.hidden) return;
+      successOverlay.classList.remove('show');
+      window.setTimeout(() => { successOverlay.hidden = true; }, 250);
+    }
+
+    successOverlay.addEventListener('click', closeSuccessOverlay);
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape') closeSuccessOverlay();
+    });
 
     form.addEventListener('submit', async event => {
       event.preventDefault();
@@ -229,7 +266,7 @@
         });
         const result = await response.json().catch(() => ({}));
         if (!response.ok) throw new Error(result.message || 'تعذّر حفظ التسجيل الآن. حاول مرة أخرى.');
-        showSuccessToast();
+        showSuccessOverlay();
         form.reset();
       } catch (error) {
         showMessage(error.message || 'تعذّر الاتصال. تأكد من اتصالك بالإنترنت وحاول مجددًا.', 'error');
