@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fbf8e9">
+  <meta name="description" content="سجّل حضورك في مهرجان العسل. ننتظرك لتعيش أجواءً حلوة بين النحل والعسل والطبيعة.">
+  <title>مهرجان العسل | سجّل حضورك</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #302b1d;
+      --muted: #716b59;
+      --honey: #b97712;
+      --honey-dark: #80500d;
+      --olive: #45553c;
+      --paper: rgba(255, 254, 248, .92);
+      --line: #e9e2ca;
+      font-family: "IBM Plex Sans Arabic", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      min-height: 100svh;
+      margin: 0;
+      color: var(--ink);
+      background: #fbf8e9 url("honey-background.png") center / cover fixed;
+      display: grid;
+      place-items: center;
+      padding: max(22px, env(safe-area-inset-top)) 18px max(22px, env(safe-area-inset-bottom));
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background: linear-gradient(135deg, rgba(255,255,248,.28), rgba(255,249,220,.43));
+      pointer-events: none;
+    }
+    .page { width: min(100%, 470px); }
+    .brand {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 11px;
+      margin-bottom: 16px;
+      color: var(--olive);
+      font: 600 13px "Readex Pro", sans-serif;
+      letter-spacing: .015em;
+    }
+    .brand-mark {
+      width: 38px; height: 38px;
+      display: grid; place-items: center;
+      border: 1px solid rgba(69,85,60,.32);
+      border-radius: 13px 13px 17px 17px;
+      background: rgba(255,255,255,.64);
+      transform: rotate(45deg);
+    }
+    .brand-mark span { transform: rotate(-45deg); font-size: 19px; }
+    .card {
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,.9);
+      border-radius: 25px;
+      background: var(--paper);
+      box-shadow: 0 22px 70px rgba(86, 67, 24, .14), 0 3px 12px rgba(86,67,24,.06);
+      backdrop-filter: blur(12px);
+    }
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 27px 25px 23px;
+      color: #fffdf2;
+      background: var(--olive);
+      isolation: isolate;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      width: 205px; height: 205px;
+      left: -63px; top: -108px;
+      border: 1px solid rgba(255,244,202,.17);
+      border-radius: 50%;
+      box-shadow: 0 0 0 20px rgba(255,244,202,.035), 0 0 0 42px rgba(255,244,202,.035);
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 11px;
+      border: 1px solid rgba(255,255,255,.2);
+      border-radius: 999px;
+      color: #f6dc9b;
+      background: rgba(255,255,255,.07);
+      font-size: 11px;
+      font-weight: 600;
+    }
+    .eyebrow::before { content: "✦"; font-size: 11px; }
+    h1 {
+      margin: 15px 0 7px;
+      font: 700 clamp(29px, 8vw, 39px)/1.25 "Readex Pro", sans-serif;
+      letter-spacing: -.045em;
+    }
+    .hero p { max-width: 330px; margin: 0; color: rgba(255,253,242,.79); font-size: 14px; line-height: 1.85; }
+    .honey-stamp {
+      position: absolute;
+      left: 24px; bottom: 22px;
+      width: 56px; height: 62px;
+      display: grid; place-items: center;
+      border: 1px solid rgba(255,237,182,.38);
+      border-radius: 45% 45% 48% 48%;
+      color: #f5d486;
+      font-size: 26px;
+      transform: rotate(8deg);
+      opacity: .9;
+    }
+    .form-area { padding: 23px 25px 25px; }
+    .form-heading { display: flex; align-items: center; gap: 10px; margin-bottom: 18px; }
+    .form-heading .icon {
+      width: 38px; height: 38px; display: grid; place-items: center;
+      border-radius: 13px; color: var(--honey-dark); background: #fbf1d4; font-size: 18px;
+    }
+    .form-heading h2 { margin: 0; font: 600 16px "Readex Pro", sans-serif; }
+    .form-heading p { margin: 3px 0 0; color: var(--muted); font-size: 12px; }
+    label { display: block; margin: 15px 0 7px; color: #494535; font-size: 13px; font-weight: 600; }
+    .field { position: relative; }
+    .field-icon { position: absolute; right: 14px; top: 50%; width: 19px; height: 19px; color: #91896f; transform: translateY(-50%); pointer-events: none; }
+    input {
+      width: 100%; min-height: 52px;
+      padding: 0 44px 0 14px;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      outline: none;
+      color: var(--ink);
+      background: #fffefb;
+      font: 400 15px "IBM Plex Sans Arabic", sans-serif;
+      transition: border-color .18s ease, box-shadow .18s ease, background .18s ease;
+    }
+    input::placeholder { color: #aaa48f; }
+    input:focus { border-color: #be8a31; box-shadow: 0 0 0 4px rgba(190,138,49,.12); background: white; }
+    input[aria-invalid="true"] { border-color: #bd4e3b; }
+    .phone-note { margin: 7px 2px 0; color: #827b67; font-size: 11px; }
+    .consent { display: flex; align-items: flex-start; gap: 9px; margin: 18px 0; color: #6d6754; font-size: 11px; line-height: 1.7; }
+    .consent svg { flex: 0 0 16px; margin-top: 2px; color: var(--olive); }
+    .submit {
+      width: 100%; min-height: 54px;
+      display: flex; align-items: center; justify-content: center; gap: 9px;
+      border: 0; border-radius: 14px;
+      color: #fffdf5; background: var(--honey-dark);
+      box-shadow: 0 7px 16px rgba(128,80,13,.2);
+      font: 600 15px "IBM Plex Sans Arabic", sans-serif;
+      cursor: pointer; transition: transform .18s ease, background .18s ease, opacity .18s ease;
+    }
+    .submit:hover { background: #704409; transform: translateY(-1px); }
+    .submit:focus-visible { outline: 3px solid #d9b15c; outline-offset: 3px; }
+    .submit:disabled { opacity: .72; cursor: wait; transform: none; }
+    .submit svg { width: 18px; height: 18px; }
+    .message { display: none; margin-top: 14px; padding: 12px 13px; border-radius: 12px; font-size: 13px; line-height: 1.6; }
+    .message.show { display: block; }
+    .message.success { color: #28523b; background: #eaf4e9; border: 1px solid #cfe4cd; }
+    .message.error { color: #843d31; background: #fff0ed; border: 1px solid #f0d0c8; }
+    .footer { margin-top: 14px; color: #6f6a57; text-align: center; font-size: 11px; }
+    .footer strong { color: var(--olive); font-weight: 600; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+    @media (max-width: 380px) {
+      body { padding-inline: 12px; }
+      .hero { padding: 23px 20px 20px; }
+      .form-area { padding: 20px; }
+      .honey-stamp { left: 17px; width: 46px; height: 52px; }
+      .hero p { max-width: 255px; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <div class="brand" aria-label="مهرجان العسل">
+      <span class="brand-mark" aria-hidden="true"><span>✦</span></span>
+      <span>مهرجان العسل</span>
+    </div>
+    <section class="card" aria-labelledby="page-title">
+      <header class="hero">
+        <span class="eyebrow">أيامٌ حلوة تنتظرك</span>
+        <h1 id="page-title">مهرجان العسل</h1>
+        <p>نكهات من أرضنا، وحكايات تجمعنا. سجّل حضورك وكن جزءًا من الأجواء.</p>
+        <span class="honey-stamp" aria-hidden="true">✿</span>
+      </header>
+      <div class="form-area">
+        <div class="form-heading">
+          <span class="icon" aria-hidden="true">✧</span>
+          <div>
+            <h2>يسعدنا حضورك</h2>
+            <p>أدخل بياناتك لتأكيد التسجيل</p>
+          </div>
+        </div>
+        <form id="registration-form" novalidate>
+          <label for="full-name">الاسم الكامل</label>
+          <div class="field">
+            <svg class="field-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="8" r="3.5" stroke="currentColor" stroke-width="1.7"/><path d="M5 20c.5-3.4 2.9-5.2 7-5.2s6.5 1.8 7 5.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+            <input id="full-name" name="fullName" type="text" autocomplete="name" placeholder="اكتب اسمك هنا" minlength="2" maxlength="100" required>
+          </div>
+          <label for="phone">رقم الجوال</label>
+          <div class="field">
+            <svg class="field-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="6.5" y="2.7" width="11" height="18.6" rx="2.2" stroke="currentColor" stroke-width="1.7"/><path d="M10 5.7h4M11 18.2h2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+            <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="05XXXXXXXX" maxlength="16" required>
+          </div>
+          <p class="phone-note">أدخل رقم جوالك السعودي، مثال: 05XXXXXXXX</p>
+          <div class="consent">
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 2.5 16 5v4.8c0 3.7-2.6 6.3-6 7.7-3.4-1.4-6-4-6-7.7V5l6-2.5Z" stroke="currentColor" stroke-width="1.5"/><path d="m7 9.8 2 2 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>بإرسال التسجيل، أوافق على استخدام بياناتي لتأكيد الحضور والتواصل بشأن المهرجان.</span>
+          </div>
+          <div class="sr-only" aria-hidden="true"><label for="website">اترك هذا الحقل فارغًا</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
+          <button class="submit" id="submit-button" type="submit">
+            <span>تأكيد التسجيل</span>
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="message" id="form-message" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
+    <footer class="footer">حياكم الله في <strong>مهرجان العسل</strong> · نلتقي على خير</footer>
+  </main>
+  <script>
+    const form = document.getElementById('registration-form');
+    const nameInput = document.getElementById('full-name');
+    const phoneInput = document.getElementById('phone');
+    const submitButton = document.getElementById('submit-button');
+    const message = document.getElementById('form-message');
+
+    function normalizePhone(value) {
+      const latinDigits = value.replace(/[٠-٩]/g, digit => String('٠١٢٣٤٥٦٧٨٩'.indexOf(digit)))
+        .replace(/[۰-۹]/g, digit => String('۰۱۲۳۴۵۶۷۸۹'.indexOf(digit)));
+      let digits = latinDigits.replace(/\D/g, '');
+      if (digits.startsWith('966')) digits = `0${digits.slice(3)}`;
+      return digits;
+    }
+
+    function showMessage(text, kind) {
+      message.textContent = text;
+      message.className = `message show ${kind}`;
+    }
+
+    form.addEventListener('submit', async event => {
+      event.preventDefault();
+      message.className = 'message';
+      nameInput.removeAttribute('aria-invalid');
+      phoneInput.removeAttribute('aria-invalid');
+      const fullName = nameInput.value.trim().replace(/\s+/g, ' ');
+      const phone = normalizePhone(phoneInput.value);
+      if (fullName.length < 2) {
+        nameInput.setAttribute('aria-invalid', 'true');
+        nameInput.focus();
+        showMessage('فضلاً اكتب الاسم الكامل.', 'error');
+        return;
+      }
+      if (!/^05\d{8}$/.test(phone)) {
+        phoneInput.setAttribute('aria-invalid', 'true');
+        phoneInput.focus();
+        showMessage('تحقق من رقم الجوال. اكتب رقمًا سعوديًا يبدأ بـ 05.', 'error');
+        return;
+      }
+      if (document.getElementById('website').value) return;
+      submitButton.disabled = true;
+      submitButton.querySelector('span').textContent = 'جارٍ تأكيد التسجيل…';
+      try {
+        const response = await fetch('/.netlify/functions/register', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ fullName, phone })
+        });
+        const result = await response.json().catch(() => ({}));
+        if (!response.ok) throw new Error(result.message || 'تعذّر حفظ التسجيل الآن. حاول مرة أخرى.');
+        showMessage('تم تسجيل حضورك بنجاح. ننتظرك في المهرجان!', 'success');
+        form.reset();
+      } catch (error) {
+        showMessage(error.message || 'تعذّر الاتصال. تأكد من اتصالك بالإنترنت وحاول مجددًا.', 'error');
+      } finally {
+        submitButton.disabled = false;
+        submitButton.querySelector('span').textContent = 'تأكيد التسجيل';
+      }
+    });
+  </script>
+</body>
+</html>
